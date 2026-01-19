@@ -26,9 +26,13 @@ class DownloadAndLoadSAM2Model:
                     'sam2_hiera_small.safetensors',
                     'sam2_hiera_tiny.safetensors',
                     'sam2.1_hiera_base_plus.safetensors',
+                    'sam2.1_hiera_base_plus-fp16.safetensors',
                     'sam2.1_hiera_large.safetensors',
+                    'sam2.1_hiera_large-fp16.safetensors',
                     'sam2.1_hiera_small.safetensors',
+                    'sam2.1_hiera_small-fp16.safetensors',
                     'sam2.1_hiera_tiny.safetensors',
+                    'sam2.1_hiera_tiny-fp16.safetensors'
                     ],),
             "segmentor": (
                     ['single_image','video', 'automaskgenerator'],
@@ -60,9 +64,6 @@ class DownloadAndLoadSAM2Model:
         device = {"cuda": torch.device("cuda"), "cpu": torch.device("cpu"), "mps": torch.device("mps")}[device]
 
         download_path = os.path.join(folder_paths.models_dir, "sam2")
-        if precision != 'fp32' and "2.1" in model:
-            base_name, extension = model.rsplit('.', 1)
-            model = f"{base_name}-fp16.{extension}"
         model_path = os.path.join(download_path, model)
         print("model_path: ", model_path)
         
